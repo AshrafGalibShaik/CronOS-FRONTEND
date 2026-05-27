@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import AnalysisPageModal from "@/components/analysis-page";
+
 
 const dmSans = { className: "font-sans" };
 const instrumentSerif = { className: "font-serif" };
@@ -162,13 +164,28 @@ function Nav() {
         <div className="hidden items-center gap-2 text-[10px] font-normal uppercase tracking-[1.5px] text-[#555] sm:flex">
           <div className="h-[5px] w-[5px] animate-pulse rounded-full bg-white" /> Systems Nominal
         </div>
-        <button
-          type="button"
-          onClick={openAnalysis}
-          className="bg-white px-4 py-[9px] text-[9px] font-medium uppercase tracking-[1.5px] text-black transition-colors hover:bg-[#eee] sm:px-5 sm:text-[10px] sm:tracking-[2px]"
-        >
-          Begin Analysis
-        </button>
+        <Show when="signed-out">
+          <SignInButton mode="modal">
+            <button className="border border-[#2e2e2e] px-4 py-[9px] text-[9px] font-medium uppercase tracking-[1.5px] text-[#999] transition-all hover:border-white hover:text-white sm:px-5 sm:text-[10px] sm:tracking-[2px]">
+              Sign In
+            </button>
+          </SignInButton>
+          <SignUpButton mode="modal">
+            <button className="bg-white px-4 py-[9px] text-[9px] font-medium uppercase tracking-[1.5px] text-black transition-colors hover:bg-[#eee] sm:px-5 sm:text-[10px] sm:tracking-[2px]">
+              Sign Up
+            </button>
+          </SignUpButton>
+        </Show>
+        <Show when="signed-in">
+          <button
+            type="button"
+            onClick={openAnalysis}
+            className="bg-white px-4 py-[9px] text-[9px] font-medium uppercase tracking-[1.5px] text-black transition-colors hover:bg-[#eee] sm:px-5 sm:text-[10px] sm:tracking-[2px]"
+          >
+            Begin Analysis
+          </button>
+          <UserButton />
+        </Show>
       </div>
     </nav>
   );
