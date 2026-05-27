@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import Link from "next/link";
 import AnalysisPageModal from "@/components/analysis-page";
+
 
 
 const dmSans = { className: "font-sans" };
@@ -177,6 +179,12 @@ function Nav() {
           </SignUpButton>
         </Show>
         <Show when="signed-in">
+          <Link
+            href="/profile"
+            className="border border-[#2e2e2e] px-4 py-[9px] text-[9px] font-medium uppercase tracking-[1.5px] text-[#999] transition-all hover:border-white hover:text-white sm:px-5 sm:text-[10px] sm:tracking-[2px] no-underline"
+          >
+            Profile
+          </Link>
           <button
             type="button"
             onClick={openAnalysis}

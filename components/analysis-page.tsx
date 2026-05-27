@@ -1102,8 +1102,19 @@ function CronOSAnalysisExperience({ onClose }: { onClose: () => void }) {
       });
 
       if (!res.ok) {
-        const text = await res.text();
-        throw new Error(text || `HTTP ${res.status}`);
+        let errMsg = `HTTP ${res.status}`;
+        try {
+          const errData = await res.json();
+          if (errData && errData.detail) {
+            errMsg = errData.detail;
+          }
+        } catch {
+          try {
+            const rawText = await res.text();
+            if (rawText) errMsg = rawText;
+          } catch {}
+        }
+        throw new Error(errMsg);
       }
 
       const json = normalizeAnalysisResponse(await res.json(), sym);
