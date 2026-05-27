@@ -69,7 +69,7 @@ type SectionKey = "market" | "risk" | "thesis" | "memo";
 type View = "input" | "loading" | "analysis";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://cronos-flow.onrender.com";
-const ANALYZE_ENDPOINT = `${API_BASE.replace(/\/$/, "")}/api/analyze`;
+const ANALYZE_ENDPOINT = "/api/analyze";
 
 type ApiObject = Record<string, unknown>;
 
