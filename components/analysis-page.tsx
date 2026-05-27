@@ -1117,7 +1117,11 @@ function CronOSAnalysisExperience({ onClose }: { onClose: () => void }) {
         throw new Error(errMsg);
       }
 
-      const json = normalizeAnalysisResponse(await res.json(), sym);
+      const resData = await res.json();
+      if (resData && resData.status === "error") {
+        throw new Error(resData.detail || "Analysis failed");
+      }
+      const json = normalizeAnalysisResponse(resData, sym);
       window.clearInterval(stepTimer);
       setStepIndex(LOADING_STEPS.length);
       await new Promise((r) => window.setTimeout(r, 500));
